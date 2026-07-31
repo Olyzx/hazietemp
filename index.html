@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy GF Day!</title>
+
+<!--
+  A little note for you, future editor of this file:
+  - To enable the background music button, create a folder named "audio"
+    next to this index.html file, and put your music file inside it,
+    named exactly "music.mp3"  ->  audio/music.mp3
+    The button already works, it just needs the file to exist.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brittany+Signature&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#181312;
+    --bg2:#2b1d1c;
+    --brown:#604734;
+    --cream:#fcf7d9;
+    --soft-pink:#f6d8d6;
+    --rose:#f0c5d4;
+    --wine:#7d2437;
+    --dark-red:#5b1b26;
+    --gold:#c9a15a;
+    --choc:#3c2415;
+    --choc-light:#5a3a22;
+    --metal:#b7b7bc;
+    --metal-dark:#75757a;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Playfair Display', serif;
+    overflow:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
+  img,svg{ display:block; }
+  :focus-visible{ outline:2px solid var(--rose); outline-offset:3px; border-radius:2px; }
+
+  /* ---------- ambient background ---------- */
+  .ambient-gradient{
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse at 18% 25%, var(--wine) 0%, transparent 55%),
+      radial-gradient(ellipse at 82% 75%, var(--brown) 0%, transparent 55%),
+      var(--bg);
+    background-size:200% 200%;
+    opacity:.4;
+    animation:gradientShift 22s ease-in-out infinite;
+  }
+  @keyframes gradientShift{
+    0%,100%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+  }
+
+  .particles{ position:fixed; inset:0; z-index:1; overflow:hidden; pointer-events:none; }
+  .particle{
+    position:absolute; bottom:-10px; border-radius:50%;
+    background:var(--rose); filter:blur(.5px);
+    animation-name:floatUp; animation-timing-function:linear; animation-iteration-count:infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:var(--o,.4); }
+    90%{ opacity:var(--o,.4); }
+    100%{ transform:translateY(-110vh) translateX(24px); opacity:0; }
+  }
+
+  .bg-monkey{
+    position:fixed; z-index:2; bottom:2%; right:2%;
+    width:min(420px, 50vw);
+    opacity:.24; filter:blur(8px);
+    cursor:pointer; border:none; background:none; padding:0;
+    animation:monkeyFloat 15s ease-in-out infinite;
+    transition:opacity .5s ease, filter .5s ease;
+  }
+  .bg-monkey:hover, .bg-monkey:focus-visible{ opacity:.5; filter:blur(4px); }
+  @keyframes monkeyFloat{
+    0%,100%{ transform:translateY(0) rotate(-2deg); }
+    50%{ transform:translateY(-16px) rotate(2deg); }
+  }
+
+  .speech-bubble{
+    position:fixed; z-index:60;
+    background:var(--bg2); border:1px solid var(--brown); border-radius:16px;
+    padding:.7rem 1.1rem; max-width:260px;
+    font-family:'Quicksand', sans-serif; font-size:1.25rem; line-height:1.3; color:var(--cream);
+    opacity:0; transform:translateY(8px) scale(.97);
+    transition:opacity .35s ease, transform .35s ease;
+    pointer-events:none; box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  .speech-bubble.show{ opacity:1; transform:translateY(0) scale(1); }
+
+  /* ---------- music button ---------- */
+  .music-btn{
+    position:fixed; top:1.4rem; right:1.4rem; z-index:80;
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid var(--brown); background:rgba(43,29,28,.72);
+    color:var(--cream); font-size:1.1rem;
+    backdrop-filter:blur(6px);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .music-btn:hover{ transform:scale(1.08); box-shadow:0 0 22px rgba(240,197,212,.3); }
+
+  /* ---------- scenes ---------- */
+  main{ position:relative; z-index:10; }
+  .scene{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    overflow-y:auto; padding:3rem 1.25rem;
+    opacity:0; pointer-events:none; transform:scale(.97);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .scene.active{ opacity:1; pointer-events:auto; transform:scale(1); }
+
+  .scene-inner{ text-align:center; max-width:600px; width:100%; }
+
+  h1.hero-title{
+    font-family:'Brittany Signature', cursive; font-weight:400;
+    font-size:clamp(2.6rem, 8vw, 5rem); color:var(--cream);
+    text-shadow:0 0 30px rgba(252,247,217,.22);
+    margin-bottom:.6rem;
+  }
+  p.hero-sub{
+    font-style:italic; font-size:1.25rem; color:var(--soft-pink);
+    margin-bottom:2.6rem; letter-spacing:.02em;
+  }
+
+  .btn-primary{
+    font-size:1.05rem; letter-spacing:.09em; text-transform:uppercase;
+    background:transparent; border:1px solid var(--rose); color:var(--cream);
+    padding:.9rem 2.4rem; border-radius:2px; position:relative; overflow:hidden;
+    transition:color .4s ease;
+  }
+  .btn-primary::before{
+    content:''; position:absolute; inset:0; background:var(--rose);
+    transform:scaleX(0); transform-origin:left; transition:transform .4s ease; z-index:-1;
+  }
+  .btn-primary:hover::before, .btn-primary:focus-visible::before{ transform:scaleX(1); }
+  .btn-primary:hover, .btn-primary:focus-visible{ color:var(--bg); }
+
+  .btn-primary.show-delayed{
+    opacity:0; pointer-events:none; transition:opacity .8s ease, color .4s ease;
+  }
+  .btn-primary.show-delayed.visible{ opacity:1; pointer-events:auto; }
+
+  /* ---------- scene 2: the question ---------- */
+  .popup{
+    position:relative; background:var(--bg2); border:1px solid var(--brown);
+    border-radius:8px; padding:2.8rem 2.2rem; box-shadow:0 20px 60px rgba(0,0,0,.6);
+    max-width:480px; width:100%;
+    transition:left .5s cubic-bezier(.34,1.1,.64,1), top .5s cubic-bezier(.34,1.1,.64,1);
+  }
+  #popup2.roaming{ position:fixed; left:50%; top:50%; margin:0; }
+  .popup.shake{ animation:shakePopup .4s ease; }
+  @keyframes shakePopup{
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-8px); }
+    40%{ transform:translateX(8px); }
+    60%{ transform:translateX(-6px); }
+    80%{ transform:translateX(6px); }
+  }
+  .popup-eyebrow{ font-family:'Quicksand', sans-serif; font-size:1.5rem; color:var(--rose); }
+  h2.popup-question{
+    font-size:1.5rem; font-weight:600; color:var(--cream);
+    margin:1rem 0 2.4rem; min-height:2.8em; display:flex; align-items:center; justify-content:center;
+  }
+  .answer-row{ position:relative; display:flex; gap:1.5rem; justify-content:center; align-items:center; min-height:60px; }
+  #yesBtn{
+    background:var(--wine); border:1px solid var(--rose); color:var(--cream);
+    padding:.8rem 2.1rem; border-radius:30px; font-size:1.05rem;
+    box-shadow:0 0 25px rgba(240,197,212,.22); transition:transform .3s ease, box-shadow .3s ease;
+  }
+  #yesBtn:hover{ transform:scale(1.05); box-shadow:0 0 34px rgba(240,197,212,.4); }
+  #noBtn{
+    background:transparent; border:1px solid var(--brown); color:var(--soft-pink);
+    padding:.8rem 1.8rem; border-radius:30px;
+    transition:opacity .3s ease, border-color .3s ease;
+  }
+  #noBtn:hover{ border-color:var(--rose); }
+
+  /* ---------- scene 3: thank you ---------- */
+  #heartBurstContainer{ position:relative; height:70px; margin-top:.5rem; }
+  .burst-heart{
+    position:absolute; left:50%; top:50%; font-size:1.4rem; color:var(--rose);
+    pointer-events:none; transform:translate(-50%,-50%);
+    animation:burstFly 1.5s cubic-bezier(.2,.8,.3,1) forwards;
+    filter:drop-shadow(0 0 8px rgba(240,197,212,.35));
+  }
+  @keyframes burstFly{
+    0%{ transform:translate(-50%,-50%) scale(.3) rotate(0deg); opacity:1; }
+    50%{  opacity:1;  }
+    100%{ transform:translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale)) rotate(var(--rotate)); opacity:0; }
+  }
+  .burst-heart.big{ font-size:2.4rem; }
+
+  /* ---------- scene 4: gift box ---------- */
+  #giftScene{ position:relative; display:inline-block; }
+  .gift-wrap{ width:300px; max-width:70vw; cursor:pointer; }
+  .gift-wrap svg{ width:100%; height:auto; overflow:visible; }
+  .gift-caption{
+    margin-top:1.4rem; font-family:'Quicksand', sans-serif; font-size:1.4rem; color:var(--rose);
+    animation:pulseCaption 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseCaption{ 0%,100%{ opacity:.75; } 50%{ opacity:1; } }
+
+  .gift-box-fill{ fill:var(--bg2); }
+  .gift-ribbon{ fill:var(--wine); }
+  .gift-ribbon-dark{ fill:var(--dark-red); }
+  #giftLid, #giftBow{ transform-box:fill-box; transform-origin:50% 100%; transition:transform 1s cubic-bezier(.34,1.2,.64,1), opacity .8s ease; }
+  #giftGlow{ opacity:0; transition:opacity .9s ease .35s; }
+  .gift-wrap:not(.opened):hover svg, .gift-wrap:not(.opened):focus-visible svg{ filter:drop-shadow(0 0 22px rgba(240,197,212,.35)); }
+  .gift-wrap.opened #giftLid{ transform:translateY(-64px) translateX(6px) rotate(-14deg); opacity:.15; }
+  .gift-wrap.opened #giftBow{ transform:translateY(-90px) translateX(-8px) rotate(30deg); opacity:0; }
+  .gift-wrap.opened #giftGlow{ opacity:.4; }
+
+  .sparkle{
+    position:absolute; left:52%; top:38%; color:var(--gold); font-size:1rem;
+    pointer-events:none; transform:translate(-50%,-50%);
+    animation:sparkleFly 1.7s ease-out forwards;
+  }
+  @keyframes sparkleFly{
+    0%{ transform:translate(-50%,-50%) scale(.3) rotate(0deg); opacity:1; }
+    100%{ transform:translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(180deg); opacity:0; }
+  }
+  .float-petal{
+    position:absolute; bottom:34%; width:9px; height:13px;
+    background:var(--rose); border-radius:60% 0 60% 0; opacity:.85; pointer-events:none;
+    animation-name:petalUp; animation-timing-function:ease-out; animation-fill-mode:forwards;
+  }
+  @keyframes petalUp{
+    0%{ transform:translateY(0) rotate(0deg); opacity:.9; }
+    100%{ transform:translateY(-170px) rotate(210deg); opacity:0; }
+  }
+
+  /* ---------- scene 5: reveal ---------- */
+  #scene5 .scene-inner{ max-width:820px; }
+  .reveal-title{
+    font-family:'Brittany Signature', cursive; font-size:clamp(2.2rem, 6vw, 3.2rem);
+    color:var(--cream); margin-bottom:2rem; text-shadow:0 0 26px rgba(252,247,217,.2);
+  }
+  .reveal-grid{
+    display:flex; gap:2.5rem; align-items:flex-end; justify-content:center;
+    flex-wrap:wrap; margin-bottom:2.6rem;
+  }
+  .reveal-item{ position:relative; text-align:center; }
+  .reveal-item .art-wrap{ position:relative; width:240px; max-width:62vw; }
+  .reveal-item svg{ width:100%; height:auto; cursor:pointer; transition:transform .3s ease; }
+  .reveal-item:hover svg{ transform:translateY(-4px); }
+  .reveal-caption{ font-family:'Quicksand', sans-serif; color:var(--soft-pink); font-size:1.15rem; margin-top:.5rem; }
+  .burst-overlay{ position:absolute; inset:0; pointer-events:none; }
+
+  .cake-choc{ fill:var(--choc); }
+  .cake-choc-light{ fill:var(--choc-light); }
+  #candleFlame{ transform-box:fill-box; transform-origin:50% 100%; animation:flicker 1.5s ease-in-out infinite; }
+  @keyframes flicker{
+    0%,100%{ transform:scaleY(1) scaleX(1); opacity:1; }
+    50%{ transform:scaleY(1.15) scaleX(.88); opacity:.85; }
+  }
+
+  .bouquet-blooms{ transform-box:fill-box; transform-origin:50% 50%; }
+  .bouquet.bloom .bouquet-blooms{ animation:bloomPulse .6s ease; }
+  @keyframes bloomPulse{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.07); }
+    100%{ transform:scale(1); }
+  }
+  .bouquet-stems{
+    opacity:.75;
+  }
+  .kiss-float{
+    position:absolute; bottom:38%; font-size:2.6rem; pointer-events:none;
+    animation:kissUp 2s cubic-bezier(.2,.8,.3,1) forwards;
+  }
+  @keyframes kissUp{
+    0%{ transform:translate(0,0)  rotate(0deg)  scale(.75);  opacity:1; }
+    40%{  opacity:1;  }
+    100%{ transform:translate(var(--kiss-x),  var(--kiss-y))  rotate(var(--kiss-r)) scale(1.25); opacity:0; }
+  }
+
+  .final-message{ max-width:560px; margin:0 auto; }
+  .final-message .to{ font-family:'Brittany Signature', cursive; font-size:2.2rem; color:var(--cream); margin-bottom:.9rem; }
+  .final-message p{ font-style:italic; font-size:1.12rem; line-height:1.85; color:var(--soft-pink); margin-bottom:.35rem; }
+  .final-message .signoff{ font-family:'Brittany Signature', cursive; font-size:1.7rem; color:var(--rose); margin-top:1.1rem; }
+
+  @media (max-width:560px){
+    .reveal-grid{ gap:1.6rem; }
+    .popup{ padding:2.2rem 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .particle, .bg-monkey, #candleFlame, .ambient-gradient, .gift-caption{ animation:none !important; }
+    .scene{ transition:opacity .2s linear !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-gradient"></div>
+<div class="particles" id="particles"></div>
+
+<audio id="bgMusic" loop preload="auto" autoplay>
+  <source src="audio/music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="musicToggle" aria-label="Play music">♫</button>
+
+<button class="bg-monkey" id="bgMonkey" aria-label="A little monkey, hiding in the background">
+  <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
+    <!-- tail -->
+    <path d="M185 150 
+    C225 120 220 70 190 80
+    C175 85 185 105 200 98"
+    fill="none"
+    stroke="var(--brown)"
+    stroke-width="14"
+    stroke-linecap="round"/>
+
+    <!-- body -->
+    <ellipse cx="120" cy="145" rx="62" ry="55"
+    fill="var(--brown)"/>
+
+    <!-- ears -->
+    <circle cx="55" cy="75" r="30"
+    fill="var(--brown)"/>
+    <circle cx="185" cy="75" r="30"
+    fill="var(--brown)"/>
+    <circle cx="55" cy="75" r="17"
+    fill="var(--rose)"/>
+    <circle cx="185" cy="75" r="17"
+    fill="var(--rose)"/>
+
+    <!-- head -->
+    <circle cx="120" cy="90" r="65"
+    fill="var(--brown)"/>
+
+    <!-- face -->
+    <ellipse cx="120" cy="108" rx="42" ry="36"
+    fill="var(--cream)"/>
+
+    <!-- eyes -->
+    <ellipse cx="96" cy="85" rx="10" ry="14"
+    fill="#241510"/>
+    <ellipse cx="144" cy="85" rx="10" ry="14"
+    fill="#241510"/>
+    <circle cx="99" cy="81" r="3" fill="white"/>
+    <circle cx="147" cy="81" r="3" fill="white"/>
+
+    <!-- blush -->
+    <circle cx="88" cy="110" r="10"
+    fill="var(--rose)"
+    opacity=".6"/>
+    <circle cx="152" cy="110" r="10"
+    fill="var(--rose)"
+    opacity=".6"/>
+
+    <!-- smile -->
+    <path d="M103 120 Q120 140 137 120"
+    stroke="var(--choc)"
+    stroke-width="4"
+    fill="none"
+    stroke-linecap="round"/>
+
+    <!-- nose -->
+    <ellipse cx="120" cy="108" rx="7" ry="5"
+    fill="var(--brown)"/>
+
+    <!-- arms -->
+    <path d="M65 145 Q40 160 70 180"
+    stroke="var(--brown)"
+    stroke-width="18"
+    fill="none"
+    stroke-linecap="round"/>
+    <path d="M175 145 Q200 160 170 180"
+    stroke="var(--brown)"
+    stroke-width="18"
+    fill="none"
+    stroke-linecap="round"/>
+
+    <!-- flower -->
+    <g transform="translate(180 170)">
+    <circle r="5" fill="var(--gold)"/>
+    <circle cx="0" cy="-15" r="8" fill="var(--rose)"/>
+    <circle cx="15" cy="0" r="8" fill="var(--rose)"/>
+    <circle cx="0" cy="15" r="8" fill="var(--rose)"/>
+    <circle cx="-15" cy="0" r="8" fill="var(--rose)"/>
+    </g>
+
+  </svg>
+
+  <span class="speech-bubble" id="monkeyBubble"></span>
+
+</button>
+
+<main>
+
+  <!-- SCENE 1: intro -->
+  <section class="scene active" id="scene1">
+    <div class="scene-inner">
+      <h1 class="hero-title">Helloo Wifey! ❤️</h1>
+      <p class="hero-sub">I have somethin to ask you...</p>
+      <button class="btn-primary" id="toScene2">Continue</button>
+    </div>
+  </section>
+
+  <!-- SCENE 2: the question -->
+  <section class="scene" id="scene2">
+    <div class="scene-inner">
+      <div class="popup" id="popup2">
+        <p class="popup-eyebrow">Hello Wifey,</p>
+        <h2 class="popup-question" id="popupQuestion">do you enjoy being my girlfriend?</h2>
+        <div class="answer-row">
+          <button id="yesBtn">YES 💖</button>
+          <button id="noBtn">NO 🙈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: thank you -->
+  <section class="scene" id="scene3">
+    <div class="scene-inner">
+      <div class="popup" id="popup3">
+        <h1 class="hero-title" style="font-size:clamp(1.9rem,6vw,2.6rem);">aww... thank you my princess! ❤️</h1>
+        <div id="heartBurstContainer"></div>
+        <button class="btn-primary show-delayed" id="toScene4">Continue →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: gift box -->
+  <section class="scene" id="scene4">
+    <div class="scene-inner">
+      <div id="giftScene">
+        <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Open your gift">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <ellipse id="giftGlow" cx="150" cy="210" rx="72" ry="18" fill="var(--gold)"/>
+            <rect x="60" y="150" width="180" height="120" rx="6" class="gift-box-fill" stroke="var(--brown)" stroke-width="2"/>
+            <rect x="140" y="150" width="20" height="120" class="gift-ribbon"/>
+            <g id="giftLid">
+              <rect x="48" y="108" width="204" height="42" rx="8" class="gift-box-fill" stroke="var(--brown)" stroke-width="2"/>
+              <rect x="140" y="108" width="20" height="42" class="gift-ribbon"/>
+            </g>
+            <g id="giftBow">
+              <path d="M150,108 C120,90 98,58 130,48 C150,43 155,72 150,108 Z" class="gift-ribbon"/>
+              <path d="M150,108 C180,90 202,58 170,48 C150,43 145,72 150,108 Z" class="gift-ribbon"/>
+              <circle cx="150" cy="106" r="10" class="gift-ribbon-dark"/>
+            </g>
+          </svg>
+        </div>
+        <p class="gift-caption">Click me~</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: reveal -->
+  <section class="scene" id="scene5">
+    <div class="scene-inner">
+      <h2 class="reveal-title">Happy Girlfriend's Day ❤️</h2>
+
+      <div class="reveal-grid">
+
+        <div class="reveal-item">
+          <div class="art-wrap" id="cakeWrap">
+            <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="150" width="240" height="80" rx="10" class="cake-choc"/>
+              <rect x="40" y="212" width="240" height="16" fill="var(--wine)"/>
+              <rect x="90" y="90" width="140" height="70" rx="10" class="cake-choc-light"/>
+              <ellipse cx="60" cy="150" rx="9" ry="15" class="cake-choc"/>
+              <ellipse cx="95" cy="150" rx="9" ry="15" class="cake-choc"/>
+              <ellipse cx="130" cy="150" rx="9" ry="15" class="cake-choc"/>
+              <ellipse cx="165" cy="150" rx="9" ry="15" class="cake-choc"/>
+              <ellipse cx="200" cy="150" rx="9" ry="15" class="cake-choc"/>
+              <ellipse cx="235" cy="150" rx="9" ry="15" class="cake-choc"/>
+              <ellipse cx="265" cy="150" rx="9" ry="15" class="cake-choc"/>
+              <ellipse cx="105" cy="90" rx="8" ry="13" class="cake-choc"/>
+              <ellipse cx="135" cy="90" rx="8" ry="13" class="cake-choc"/>
+              <ellipse cx="165" cy="90" rx="8" ry="13" class="cake-choc"/>
+              <ellipse cx="195" cy="90" rx="8" ry="13" class="cake-choc"/>
+              <ellipse cx="215" cy="90" rx="8" ry="13" class="cake-choc"/>
+              <circle cx="70" cy="175" r="6" fill="var(--brown)"/>
+              <circle cx="110" cy="185" r="6" fill="var(--brown)"/>
+              <circle cx="205" cy="180" r="6" fill="var(--brown)"/>
+              <circle cx="245" cy="188" r="6" fill="var(--brown)"/>
+              <circle cx="150" cy="112" r="5" fill="var(--brown)"/>
+              <circle cx="185" cy="118" r="5" fill="var(--brown)"/>
+              <g>
+                <circle cx="65" cy="222" r="7" fill="var(--wine)"/>
+                <circle cx="73" cy="218" r="6" fill="var(--dark-red)"/>
+                <circle cx="65" cy="222" r="3" fill="var(--rose)" opacity=".7"/>
+              </g>
+              <g>
+                <circle cx="160" cy="222" r="7" fill="var(--wine)"/>
+                <circle cx="168" cy="218" r="6" fill="var(--dark-red)"/>
+                <circle cx="160" cy="222" r="3" fill="var(--rose)" opacity=".7"/>
+              </g>
+              <g>
+                <circle cx="255" cy="222" r="7" fill="var(--wine)"/>
+                <circle cx="263" cy="218" r="6" fill="var(--dark-red)"/>
+                <circle cx="255" cy="222" r="3" fill="var(--rose)" opacity=".7"/>
+              </g>
+              <rect x="157" y="52" width="6" height="30" fill="var(--cream)"/>
+              <path id="candleFlame" d="M160,32 C155,42 155,50 160,52 C165,50 165,42 160,32 Z" fill="var(--gold)"/>
+              <path d="M160,78 C152,70 150,60 160,54 C170,60 168,70 160,78 Z" fill="var(--wine)" stroke="var(--rose)" stroke-width="1"/>
+            </svg>
+            <div class="burst-overlay" id="cakeBurst"></div>
+            <span class="speech-bubble" id="cakeBubble"></span>
+          </div>
+          <p class="reveal-caption">Baked with love!!</p>
+        </div>
+
+        <div class="reveal-item">
+          <div class="art-wrap" id="bouquetWrap">
+            <svg viewBox="0 0 300 340" class="bouquet" id="bouquetSvg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--metal)"/>
+                  <stop offset="100%" stop-color="var(--metal-dark)"/>
+                </linearGradient>
+              </defs>
+              <g class="bouquet-wrap">
+                <!-- main wrapper -->
+                <path d="M45 145 Q150 175 255 145 L225 315 Q150 345 75 315 Z" fill="var(--bg2)" stroke="var(--brown)" stroke-width="2"/>
+                <!-- folded front flap -->
+                <path d="M75 270 Q150 300 225 270 L215 320 Q150 340 85 320 Z" fill="var(--wine)" opacity=".9"/>
+                <!-- left fold -->
+                <path d="M45 145 Q70 200 85 270" fill="none" stroke="var(--brown)" stroke-width="2" opacity=".6"/>
+                <!-- right fold -->
+                <path d="M255 145 Q230 200 215 270" fill="none" stroke="var(--brown)" stroke-width="2" opacity=".6"/>
+                <!-- paper highlight -->
+                <path d="M65 160 Q150 185 235 160" fill="none" stroke="var(--rose)" stroke-width="3" opacity=".35"/>
+            </g>
+              <g class="bouquet-stems"
+                stroke="var(--metal-dark)"
+                stroke-width="3.5"
+                fill="none"
+                stroke-linecap="round">
+
+                <!-- main center flower -->
+                <path d="M150 285 C150 220 150 150 150 112"/>
+                <!-- left upper flower -->
+                <path d="M112 280 C118 220 108 175 108 140"/>
+                <!-- right upper flower -->
+                <path d="M190 280 C182 225 190 185 196 150"/>
+                <!-- left lower flower -->
+                <path d="M92 290 C98 255 90 220 86 190"/>
+                <!-- right lower flower -->
+                <path d="M208 290 C214 255 220 225 220 200"/>
+
+              </g>
+              <g class="bouquet-blooms">
+                <!-- Large center rose -->
+                <g transform="translate(150 105)">
+                    <!-- outer petals -->
+                    <path d="M0,-45
+                    C-28,-35 -38,-5 -20,20
+                    C-10,38 10,38 25,20
+                    C42,-5 25,-35 0,-45Z"
+                    fill="var(--wine)"/>
+                    <path d="M-5,-35
+                    C-35,-20 -25,15 0,28
+                    C25,15 35,-20 5,-35Z"
+                    fill="var(--dark-red)"/>
+
+                    <!-- inner curled petals -->
+                    <path d="M0,-25
+                    C-15,-10 -12,12 0,18
+                    C14,10 16,-8 0,-25Z"
+                    fill="var(--rose)"/>
+                    <path d="M-3,-15
+                    C-10,-5 -5,8 5,10
+                    C12,0 8,-10 -3,-15Z"
+                    fill="var(--cream)"
+                    opacity=".5"/>
+                    <circle r="5"
+                    fill="var(--gold)"/>
+                </g>
+
+                <!-- Left rose -->
+                <g transform="translate(108 145) scale(.72)">
+                    <path d="M0,-45
+                    C-28,-35 -38,-5 -20,20
+                    C-10,38 10,38 25,20
+                    C42,-5 25,-35 0,-45Z"
+                    fill="var(--dark-red)"/>
+                    <path d="M0,-30
+                    C-20,-15 -18,15 0,20
+                    C20,10 20,-15 0,-30Z"
+                    fill="var(--wine)"/>
+                    <path d="M0,-15
+                    C-10,-5 -5,8 0,10
+                    C10,5 10,-5 0,-15Z"
+                    fill="var(--rose)"/>
+                    <circle r="5"
+                    fill="var(--gold)"/>
+                </g>
+
+                <!-- Right rose -->
+                <g transform="translate(195 160) scale(.65)">
+                    <path d="M0,-45
+                    C-28,-35 -38,-5 -20,20
+                    C-10,38 10,38 25,20
+                    C42,-5 25,-35 0,-45Z"
+                    fill="var(--wine)"/>
+                    <path d="M0,-30
+                    C-20,-15 -18,15 0,20
+                    C20,10 20,-15 0,-30Z"
+                    fill="var(--dark-red)"/>
+                    <path d="M0,-15
+                    C-10,-5 -5,8 0,10
+                    C10,5 10,-5 0,-15Z"
+                    fill="var(--rose)"/>
+                    <circle r="5"
+                    fill="var(--gold)"/>
+                </g>
+
+                <!-- Small side flowers -->
+                <g transform="translate(85 215) scale(.45)">
+                    <circle r="35" fill="var(--dark-red)"/>
+                    <circle r="22" fill="var(--wine)"/>
+                    <circle r="10" fill="var(--rose)"/>
+                </g>
+                <g transform="translate(220 215) scale(.45)">
+                    <circle r="35" fill="var(--wine)"/>
+                    <circle r="22" fill="var(--dark-red)"/>
+                    <circle r="10" fill="var(--rose)"/>
+                </g>
+
+              </g>
+                <g transform="translate(108,140) scale(.68)">
+                  <path d="M0,0 C-9,-22 -5,-44 0,-50 C5,-44 9,-22 0,0 Z" fill="var(--dark-red)"/>
+                  <path d="M0,0 C-9,-22 -5,-44 0,-50 C5,-44 9,-22 0,0 Z" fill="var(--dark-red)" transform="rotate(60)"/>
+                  <path d="M0,0 C-9,-22 -5,-44 0,-50 C5,-44 9,-22 0,0 Z" fill="var(--dark-red)" transform="rotate(120)"/>
+                  <path d="M0,0 C-9,-22 -5,-44 0,-50 C5,-44 9,-22 0,0 Z" fill="var(--dark-red)" transform="rotate(180)"/>
+                  <path d="M0,0 C-9,-22 -5,-44 0,-50 C5,-44 9,-22 0,0 Z" fill="var(--dark-red)" transform="rotate(240)"/>
+                  <path d="M0,0 C-9,-22 -5,-44 0,-50 C5,-44 9,-22 0,0 Z" fill="var(--dark-red)" transform="rotate(300)"/>
+                  <circle r="6" fill="var(--gold)"/>
+                </g>
+                <g>
+                  <circle cx="118" cy="178" r="23" fill="var(--wine)"/>
+                  <circle cx="125" cy="171" r="17" fill="var(--dark-red)"/>
+                  <circle cx="118" cy="178" r="9" fill="var(--rose)" opacity=".55"/>
+                </g>
+                <g>
+                  <circle cx="168" cy="162" r="21" fill="var(--dark-red)"/>
+                  <circle cx="175" cy="155" r="15" fill="var(--wine)"/>
+                  <circle cx="168" cy="162" r="8" fill="var(--rose)" opacity=".55"/>
+                </g>
+                <g>
+                  <circle cx="196" cy="188" r="20" fill="var(--wine)"/>
+                  <circle cx="202" cy="181" r="14" fill="var(--dark-red)"/>
+                  <circle cx="196" cy="188" r="7" fill="var(--rose)" opacity=".55"/>
+                </g>
+                <g transform="translate(85,225)">
+                  <path d="M0,0 C-16,-8 -22,0 -10,10 C-4,14 4,10 0,0 Z" fill="var(--dark-red)"/>
+                  <path d="M0,0 C16,-8 22,0 10,10 C4,14 -4,10 0,0 Z" fill="var(--wine)"/>
+                  <circle r="3" fill="var(--rose)"/>
+                </g>
+                <g transform="translate(222,220)">
+                  <path d="M0,0 C-16,-8 -22,0 -10,10 C-4,14 4,10 0,0 Z" fill="var(--wine)"/>
+                  <path d="M0,0 C16,-8 22,0 10,10 C4,14 -4,10 0,0 Z" fill="var(--dark-red)"/>
+                  <circle r="3" fill="var(--rose)"/>
+                </g>
+              </g>
+              <path d="M66,296 Q150,320 234,296 L228,320 Q150,338 72,320 Z" fill="var(--wine)"/>
+            </svg>
+            <div class="burst-overlay" id="bouquetKiss"></div>
+          </div>
+          <p class="reveal-caption">I tried to code it with love...</p>
+        </div>
+
+      </div>
+
+      <div class="final-message">
+        <p class="to">To my dearest hazie,</p>
+        <p>Thank you for making my life so much brighter, warmer,</p>
+        <p>and so much happier!</p>
+        <p>Its barely been 2 months, but</p>
+        <p>I hope that this is only the beginning</p>
+        <p>of countless memories together, forever and ever.</p>
+        <p>I LOB U SO MUCHS, I hope our </p>
+        <p>relationship will never change!</p>
+        <p class="signoff">From 聪聪❤️</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- particles ---------- */
+  function initParticles(){
+    var c = document.getElementById('particles');
+    if(reduceMotion) return;
+    var n = 34;
+    for(var i=0;i<n;i++){
+      var p = document.createElement('span');
+      p.className = 'particle';
+      var size = 3 + Math.random()*5;
+      p.style.width = size+'px';
+      p.style.height = size+'px';
+      p.style.left = Math.random()*100+'%';
+      var dur = 11 + Math.random()*14;
+      p.style.animationDuration = dur+'s';
+      p.style.animationDelay = (-Math.random()*dur)+'s';
+      p.style.setProperty('--o', (0.15 + Math.random()*0.35).toFixed(2));
+      c.appendChild(p);
+    }
+  }
+  initParticles();
+
+  /* ---------- scene navigation ---------- */
+  function showScene(id){
+    var scenes = document.querySelectorAll('.scene');
+    for(var i=0;i<scenes.length;i++){ scenes[i].classList.remove('active'); }
+    var target = document.getElementById(id);
+    target.classList.add('active');
+    var heading = target.querySelector('h1, h2');
+    if(heading){ heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
+  }
+
+  document.getElementById('toScene2').addEventListener('click', function(){
+    showScene('scene2');
+    initScene2Position();
+  });
+
+  /* ---------- speech bubbles ---------- */
+  var bubbleTimers = {};
+  function showBubble(el, text, anchorEl){
+    clearTimeout(bubbleTimers[el.id]);
+    el.textContent = text;
+    if(anchorEl){
+      var r = anchorEl.getBoundingClientRect();
+      el.style.left = Math.max(12, Math.min(window.innerWidth-272, r.left)) + 'px';
+      el.style.top = Math.max(12, r.top - 70) + 'px';
+    }
+    el.classList.add('show');
+    bubbleTimers[el.id] = setTimeout(function(){ el.classList.remove('show'); }, 4200);
+  }
+
+  /* ---------- monkey easter egg ---------- */
+  var bgMonkey = document.getElementById('bgMonkey');
+  var monkeyBubble = document.getElementById('monkeyBubble');
+  bgMonkey.addEventListener('click', function(){
+    showBubble(monkeyBubble, "I hope you love this cute little bugger, he reminds me of you hehe...", bgMonkey);
+  });
+
+  /* ---------- heart / sparkle / petal / kiss helpers ---------- */
+function burst(container, opts){
+  opts = opts || {};
+
+  var count = opts.count || 10;
+  var char = opts.char || '❤';
+  var cls = opts.cls || 'burst-heart';
+  var life = opts.life || 1500;
+
+  for(var i=0;i<count;i++){
+    (function(i){
+      var h = document.createElement('span');
+
+      h.className = cls;
+      h.textContent = char;
+
+      /*
+        Alternate directions:
+        odd = left
+        even = right
+      */
+      var direction = i % 2 === 0 ? 1 : -1;
+
+      var horizontal =
+          direction *
+          (50 + Math.random()*100);
+
+      var vertical =
+          -(40 + Math.random()*130);
+
+      h.style.setProperty(
+          '--tx',
+          horizontal+'px'
+      );
+
+      h.style.setProperty(
+          '--ty',
+          vertical+'px'
+      );
+
+      h.style.setProperty(
+          '--scale',
+          (0.7 + Math.random()*0.8)
+      );
+
+      h.style.setProperty(
+          '--rotate',
+          (-40 + Math.random()*80)+'deg'
+      );
+
+      h.style.animationDelay =
+          (Math.random()*0.3)+'s';
+      container.appendChild(h);
+
+      setTimeout(function(){
+          if(h.parentNode)
+              h.parentNode.removeChild(h);
+      }, life+400);
+    })(i);
+  }
+}
+
+  function petalFloat(container, count){
+    count = count || 10;
+    for(var i=0;i<count;i++){
+      (function(){
+        var p = document.createElement('span');
+        p.className = 'float-petal';
+        p.style.left = (30 + Math.random()*40) + '%';
+        var dur = 2 + Math.random()*1.5;
+        p.style.animationDuration = dur+'s';
+        p.style.animationDelay = (Math.random()*0.6)+'s';
+        container.appendChild(p);
+        setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, (dur+0.6)*1000+200);
+      })();
+    }
+  }
+
+function kissFloat(container, count){
+  count = count || 3;
+  for(var i=0;i<count;i++){
+      (function(i){
+          var k=document.createElement('span');
+          k.className='kiss-float';
+          k.textContent='💋';
+
+          /*
+            Alternate directions:
+            0 = left
+            1 = right
+          */
+          var direction =
+              i % 2 === 0 ? 1 : -1;
+
+          k.style.left =
+              (45 + Math.random()*10)+'%';
+
+          k.style.setProperty(
+              '--kiss-x',
+              direction *
+              (40 + Math.random()*80)
+              +'px'
+          );
+
+          k.style.setProperty(
+              '--kiss-y',
+              -(100 + Math.random()*100)
+              +'px'
+          );
+
+          k.style.setProperty(
+              '--kiss-r',
+              (-35 + Math.random()*70)
+              +'deg'
+          );
+
+          k.style.animationDelay =
+              (i*0.18)+'s';
+
+          container.appendChild(k);
+          setTimeout(function(){
+              if(k.parentNode)
+                  k.parentNode.removeChild(k);
+          },2300);
+      })(i);
+  }
+}
+
+  /* ---------- scene 2: the question ---------- */
+  var state = { noAttempts: 0 };
+  var noMessages = [
+    "do you enjoy being my girlfriend?",
+    "don't you feel happy?",
+    "are you sure?",
+    "think carefully...",
+    "pleaseeee? 🥺",
+    "nuh uh u got no choice."
+  ];
+  var yesBtn = document.getElementById('yesBtn');
+  var noBtn = document.getElementById('noBtn');
+  var popup2 = document.getElementById('popup2');
+  var popupQuestion = document.getElementById('popupQuestion');
+
+  function initScene2Position(){
+    var r = yesBtn.getBoundingClientRect();
+    noBtn.style.left = Math.min(window.innerWidth - 160, r.right + 20) + 'px';
+    noBtn.style.top = r.top + 'px';
+  }
+
+  function moveNoButton(){
+    var margin = 50;
+    var bw = noBtn.offsetWidth || 120;
+    var bh = noBtn.offsetHeight || 48;
+    var maxX = Math.max(margin, window.innerWidth - bw - margin);
+    var maxY = Math.max(margin, window.innerHeight - bh - margin);
+    var x = margin + Math.random()*(maxX - margin);
+    var y = margin + Math.random()*(maxY - margin);
+    noBtn.style.left = x+'px';
+    noBtn.style.top = y+'px';
+  }
+
+  noBtn.addEventListener('mouseenter', function(){
+    if(state.noAttempts < 5) moveNoButton();
+  });
+
+  noBtn.addEventListener('click', function(){
+    state.noAttempts++;
+    popupQuestion.textContent = noMessages[state.noAttempts];
+    popup2.classList.remove('shake');
+    void popup2.offsetWidth;
+    popup2.classList.add('shake');
+    if(state.noAttempts >= 5){
+      noBtn.style.opacity = '0';
+      setTimeout(function(){ noBtn.style.display = 'none'; }, 300);
+    } else {
+      moveNoButton();
+    }
+  });
+
+  yesBtn.addEventListener('click', function(){
+    showScene('scene3');
+    var container = document.getElementById('heartBurstContainer');
+    burst(container, {count:14, char:'❤', cls:'burst-heart', life:1500});
+    var cont = document.getElementById('toScene4');
+    cont.classList.remove('visible');
+    setTimeout(function(){ cont.classList.add('visible'); }, 1600);
+  });
+
+  document.getElementById('toScene4').addEventListener('click', function(){
+    showScene('scene4');
+  });
+
+  /* ---------- scene 4: gift box ---------- */
+  var giftWrap = document.getElementById('giftWrap');
+  var giftScene = document.getElementById('giftScene');
+  var giftOpened = false;
+
+  function openGift(){
+    if(giftOpened) return;
+    giftOpened = true;
+    giftWrap.classList.add('opened');
+    burst(giftScene, {count:16, char:'✦', cls:'sparkle', life:1700});
+    petalFloat(giftScene, 12);
+    setTimeout(function(){ showScene('scene5'); }, 2400);
+  }
+  giftWrap.addEventListener('click', openGift);
+  giftWrap.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openGift(); }
+  });
+
+  /* ---------- scene 5: cake + bouquet easter eggs ---------- */
+  var cakeWrap = document.getElementById('cakeWrap');
+  var cakeBurst = document.getElementById('cakeBurst');
+  var cakeBubble = document.getElementById('cakeBubble');
+  var cakeClicks = 0;
+  cakeWrap.addEventListener('click', function(){
+    cakeClicks++;
+    burst(cakeBurst, {count:6, char:'❤', cls:'burst-heart', life:1200});
+    if(cakeClicks >= 5){
+      showBubble(cakeBubble, "Okay save some for supper baby eat up!", cakeWrap);
+      cakeClicks = 0;
+    }
+  });
+
+  var bouquetWrap = document.getElementById('bouquetWrap');
+  var bouquetSvg = document.getElementById('bouquetSvg');
+  var bouquetKiss = document.getElementById('bouquetKiss');
+  bouquetWrap.addEventListener('click', function(){
+    bouquetSvg.classList.remove('bloom');
+    void bouquetSvg.offsetWidth;
+    bouquetSvg.classList.add('bloom');
+    kissFloat(bouquetKiss, 3);
+  });
+
+  /* ---------- music ---------- */
+  var music = document.getElementById('bgMusic');
+  var musicBtn = document.getElementById('musicToggle');
+  var playing = false;
+  music.volume = 0.2;
+
+function startMusic(){
+    music.play()
+    .then(function(){
+        playing = true;
+        musicBtn.textContent = '❚❚';
+        musicBtn.setAttribute(
+            'aria-label', 'Pause music'
+        );
+    })
+    .catch(function(){
+        /*Browser blocked autoplay. Wait for first interaction.*/
+    });
+}
+
+/*Attempt autoplay immediately*/
+window.addEventListener(
+    'load',
+    function(){
+        startMusic();
+    }
+);
+
+/*Fallback: first click anywhere starts music*/
+document.addEventListener(
+    'click',
+    function(){
+        if(!playing){
+            startMusic();
+        }
+    },
+    {once:true}
+);
+
+/* Music button control*/
+musicBtn.addEventListener(
+'click',
+function(e){
+    e.stopPropagation();
+    if(!playing){
+        startMusic();
+    }
+    else{
+        music.pause();
+        playing=false;
+        musicBtn.textContent='♫';
+        musicBtn.setAttribute(
+            'aria-label',
+            'Play music'
+        );
+    }
+});
+  window.addEventListener('resize', function(){
+    if(document.getElementById('scene2').classList.contains('active') && state.noAttempts === 0){
+      initScene2Position();
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
