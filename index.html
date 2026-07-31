@@ -5,14 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy GF Day!</title>
 
-<!--
-  A little note for you, future editor of this file:
-  - To enable the background music button, create a folder named "audio"
-    next to this index.html file, and put your music file inside it,
-    named exactly "music.mp3"  ->  audio/music.mp3
-    The button already works, it just needs the file to exist.
--->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Brittany+Signature&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -497,7 +489,7 @@
   <section class="scene" id="scene5">
     <div class="scene-inner">
       <h2 class="reveal-title">Happy Girlfriend's Day ❤️</h2>
-
+      <p>ps: click on the cake (5 times) / flowers to see a surprise!</p>
       <div class="reveal-grid">
 
         <div class="reveal-item">
@@ -1009,7 +1001,7 @@ function kissFloat(container, count){
     cakeClicks++;
     burst(cakeBurst, {count:6, char:'❤', cls:'burst-heart', life:1200});
     if(cakeClicks >= 5){
-      showBubble(cakeBubble, "Okay save some for supper baby eat up!", cakeWrap);
+      showBubble(cakeBubble, "my hungry baby... eat up!", cakeWrap);
       cakeClicks = 0;
     }
   });
